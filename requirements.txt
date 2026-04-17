@@ -1,0 +1,7 @@
+curl-cffi
+wasmtime
+numpy
+requests
+python-dotenv
+fastapi
+uvicorn
