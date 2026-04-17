@@ -4,7 +4,9 @@
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.100%2B-green.svg)](https://fastapi.tiangolo.com/)
 
-A lightweight proxy server that exposes DeepSeek's API through an OpenAI-compatible interface. This allows you to use DeepSeek's powerful language model with any tool that supports OpenAI's API format, including VS Code AI agents like Cline, Continue, and Roo Code.
+**Легковесный прокси-сервер** для использования DeepSeek API через OpenAI-совместимый интерфейс. Позволяет подключать DeepSeek к любым инструментам, поддерживающим OpenAI API, включая VS Code агентов (Cline, Continue, Roo Code).
+
+**Русская документация** — полное описание на русском языке ниже.
 
 ## ✨ Features
 
@@ -18,36 +20,55 @@ A lightweight proxy server that exposes DeepSeek's API through an OpenAI-compati
 - **Windows EXE Build** - Standalone executable with auto-startup option
 - **Docker Support** - Containerized deployment option
 
-## 🚀 Quick Start
+## 🚀 Быстрый старт (на русском)
 
-### Prerequisites
+### Необходимые условия
 
-- Python 3.8 or higher
-- A valid DeepSeek authentication token (obtain from [chat.deepseek.com](https://chat.deepseek.com))
+- Python 3.8 или выше
+- Действительный токен DeepSeek (получить можно на [chat.deepseek.com](https://chat.deepseek.com) после входа)
 
-### Installation
+### Пошаговая установка
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/deepseek-openai-proxy.git
-   cd deepseek-openai-proxy
-   ```
+#### 1. Клонируйте репозиторий
+```bash
+git clone https://github.com/alexmtt/deepseek-openai-proxy.git
+cd deepseek-openai-proxy
+```
 
-2. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
+#### 2. Установите зависимости
+```bash
+pip install -r requirements.txt
+```
 
-3. **Configure environment**
-   ```bash
-   cp .env.example .env
-   ```
-   Edit `.env` and add your DeepSeek token:
-   ```env
-   DEEPSEEK_AUTH_TOKEN=your_token_here
-   OPENAI_PROXY_API_KEY=your_local_api_key
-   OPENAI_PROXY_MODEL=dsk-chat
-   ```
+#### 3. Настройте окружение
+Скопируйте пример конфигурации:
+```bash
+cp .env.example .env
+```
+
+Откройте файл `.env` в любом текстовом редакторе и заполните:
+```env
+# Ваш токен DeepSeek (обязательно)
+DEEPSEEK_AUTH_TOKEN=ваш_токен_здесь
+
+# API ключ для доступа к прокси (придумайте любой)
+OPENAI_PROXY_API_KEY=мой-локальный-ключ
+
+# Имя модели (можно оставить как есть)
+OPENAI_PROXY_MODEL=dsk-chat
+```
+
+#### 4. Запустите прокси-сервер
+```bash
+python -m uvicorn openai_proxy:app --host 127.0.0.1 --port 8010
+```
+
+#### 5. Проверьте, что всё работает
+Откройте новый терминал и выполните:
+```bash
+curl http://127.0.0.1:8010/health
+```
+Должен вернуться ответ: `{"status":"ok"}`
 
 4. **Run the proxy**
    ```bash
